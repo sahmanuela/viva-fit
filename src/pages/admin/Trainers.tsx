@@ -55,7 +55,7 @@ export function AdminTrainers() {
         controla cadastro, modalidade, capacidade por sessão e ativação.
       </p>
 
-      <div className="stack" style={{ marginTop: 'var(--space-xl)' }}>
+      <div className="admin-grid" style={{ marginTop: 'var(--space-xl)' }}>
         {sorted.map(t => (
           <div
             key={t.id}

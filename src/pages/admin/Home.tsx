@@ -305,7 +305,7 @@ export function AdminHome() {
 
       {/* Trainer pivots */}
       <h2 style={{ marginTop: 'var(--space-2xl)' }}>Agendas dos trainers</h2>
-      <div className="stack" style={{ marginTop: 'var(--space-md)' }}>
+      <div className="admin-grid" style={{ marginTop: 'var(--space-md)' }}>
         {trainers
           .filter(t => t.active)
           .map(t => (

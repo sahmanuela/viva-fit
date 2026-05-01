@@ -101,7 +101,7 @@ export function AdminPlanos() {
         ativo mantém as condições originais.
       </p>
 
-      <div className="stack" style={{ marginTop: 'var(--space-xl)' }}>
+      <div className="admin-grid" style={{ marginTop: 'var(--space-xl)' }}>
         {sorted.map(p => {
           const suffix = durationSuffix(p.duration_days);
           return (

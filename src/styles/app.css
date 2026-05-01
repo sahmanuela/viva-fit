@@ -1579,11 +1579,82 @@
 }
 
 /* ============================================
-   DESKTOP — center the mobile-first content
+   ROLE SIDENAV — vertical nav for desktop (≥1024px)
+   Hidden by default; mobile uses .bottom-nav instead.
+   ============================================ */
+.role-sidenav {
+  display: none;
+}
+
+.role-sidenav-header {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 var(--space-lg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.role-sidenav-brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--primary-500);
+}
+
+.role-sidenav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-md) var(--space-sm);
+}
+
+.role-sidenav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 40px;
+  padding: 0 var(--space-md);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.role-sidenav-item:hover:not(.is-active) {
+  background: var(--primary-50);
+  color: var(--text-soft);
+}
+
+.role-sidenav-item.is-active {
+  background: var(--primary-100);
+  color: var(--primary-700);
+}
+
+.role-sidenav-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   RESPONSIVE — tablet (≥768px)
+   Centers the mobile-first content
    ============================================ */
 @media (min-width: 768px) {
   .app-main .screen {
-    max-width: 720px;
+    max-width: 800px;
     margin: 0 auto;
   }
   .app-header {
@@ -1608,6 +1679,186 @@
   @keyframes sheet-in {
     from { transform: translate(-50%, 100%); }
     to   { transform: translate(-50%, 0); }
+  }
+}
+
+/* ============================================
+   RESPONSIVE — desktop (≥1024px)
+   Sidebar appears, bottom nav hides, content widens.
+   ============================================ */
+@media (min-width: 1024px) {
+  .role-sidenav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    background: var(--surface);
+    border-right: 1px solid var(--border-soft);
+    z-index: 11;
+    overflow-y: auto;
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .app-header {
+    padding-left: calc(240px + var(--space-2xl));
+    padding-right: var(--space-2xl);
+    justify-content: flex-end;
+  }
+
+  /* Sidebar already shows the studio name — avoid duplication in the top bar */
+  .app-header-brand {
+    display: none;
+  }
+
+  .app-main {
+    margin-left: 240px;
+    padding-bottom: var(--space-2xl);
+  }
+
+  .app-main .screen {
+    max-width: 1040px;
+    padding: var(--space-2xl);
+  }
+}
+
+/* ============================================
+   ADMIN-GRID — responsive list layout
+   Mobile: single column (default). Desktop: 2 columns at ≥1024px,
+   3 columns at ≥1280px. Use as the wrapper around list cards
+   (alunos, trainers, planos, trainer pivots on admin home).
+   ============================================ */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* ============================================
+   RESPONSIVE — wide (≥1280px)
+   ============================================ */
+@media (min-width: 1024px) {
+  .admin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Trainer agenda month view — bigger cells so labels breathe */
+  .month-day {
+    min-height: 96px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .app-main .screen {
+    max-width: 1200px;
+  }
+
+  .admin-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ============================================
+   SHEET → POPUP (desktop ≥1024px)
+   On mobile/tablet sheets slide up from the bottom edge. On desktop
+   they become centered popups (modals) — anchored center-of-viewport,
+   all corners rounded, fade+scale animation.
+   ============================================ */
+@media (min-width: 1024px) {
+  .sheet {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 560px;
+    max-height: 85vh;
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl) var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.18),
+      0 4px 12px rgba(0, 0, 0, 0.08);
+    animation: sheet-popup-in 200ms ease-out;
+  }
+
+  .sheet-handle {
+    display: none;
+  }
+
+  @keyframes sheet-popup-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  /* Override the slide-up keyframes from the 768px media query —
+     at desktop the sheet doesn't slide from the bottom anymore. */
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+
+/* ============================================
+   NOTIFICATION POPOVER (desktop ≥1024px)
+   On mobile the notifications open as a bottom sheet (default .sheet
+   behavior). On desktop, they become a popover anchored to the bell
+   button at the top-right of the viewport.
+   ============================================ */
+@media (min-width: 1024px) {
+  .notif-overlay {
+    background: transparent;
+  }
+
+  .notif-popover {
+    top: 64px;
+    bottom: auto;
+    left: auto;
+    right: var(--space-2xl);
+    transform: none;
+    width: 380px;
+    max-width: calc(100vw - var(--space-3xl));
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    border-radius: var(--radius-lg);
+    padding-bottom: var(--space-xl);
+    box-shadow:
+      0 12px 32px rgba(0, 0, 0, 0.12),
+      0 2px 6px rgba(0, 0, 0, 0.06);
+    animation: notif-popover-in 180ms ease-out;
+  }
+
+  .notif-handle {
+    display: none;
+  }
+
+  @keyframes notif-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 

@@ -301,6 +301,13 @@ function BookingScreen({
 
   return (
     <div className="screen booking-screen">
+      <button
+        type="button"
+        className="session-detail-back"
+        onClick={() => navigate(-1)}
+      >
+        <ChevronLeft size={16} /> Voltar
+      </button>
       {oldBooking && (
         <div className="reschedule-banner">
           <p className="text-micro" style={{ color: 'var(--accent-600)' }}>

@@ -137,7 +137,6 @@ export function AlunoSobre() {
       >
         {WEEKDAY_ORDER.map(({ day, label }) => {
           const blocks = studio.operating_hours[day] ?? [];
-          const isClosed = blocks.length === 0;
           return (
             <div
               key={day}

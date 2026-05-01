@@ -198,7 +198,7 @@ export function AdminAlunos() {
           </p>
         </div>
       ) : (
-        <div className="stack" style={{ marginTop: 'var(--space-lg)' }}>
+        <div className="admin-grid" style={{ marginTop: 'var(--space-lg)' }}>
           {filtered.map(s => (
             <Link key={s.id} to={`/admin/alunos/${s.id}`} className="alunos-card">
               <div

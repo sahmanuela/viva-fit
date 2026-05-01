@@ -69,6 +69,13 @@ export function AgendarAluno() {
 
   return (
     <div className="screen booking-screen">
+      <button
+        type="button"
+        className="session-detail-back"
+        onClick={() => navigate(-1)}
+      >
+        <ChevronLeft size={16} /> Voltar
+      </button>
       <p className="text-micro">Agendar</p>
       <h1 style={{ marginTop: 'var(--space-xs)' }}>Agendar para aluno</h1>
       <p

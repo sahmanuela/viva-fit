@@ -4,6 +4,7 @@ import {
   useNavigate,
   useSearchParams,
 } from 'react-router-dom';
+import { ChevronLeft } from 'lucide-react';
 import { useStore } from '../store';
 import { useToastStore } from '../store/toast';
 import { capitalize, formatDate, formatTime } from '../lib/format';
@@ -148,6 +149,13 @@ export function AgendarAlunoConfirmar() {
 
   return (
     <div className="screen">
+      <button
+        type="button"
+        className="session-detail-back"
+        onClick={() => navigate(-1)}
+      >
+        <ChevronLeft size={16} /> Voltar
+      </button>
       <p className="text-micro">Revisão</p>
       <h1 style={{ marginTop: 'var(--space-xs)' }}>Confirmar sessão</h1>
 

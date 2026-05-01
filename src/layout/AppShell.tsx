@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom';
 import { useStore } from '../store';
-import { BottomNav } from './BottomNav';
+import { RoleNav } from './RoleNav';
 import { RoleSwitcher } from './RoleSwitcher';
 import { ToastHost } from '../components/ToastHost';
 import { NotificationBell } from '../components/NotificationCenter';
@@ -15,6 +15,12 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
+      <RoleNav
+        role={session.current_role}
+        variant="side"
+        studioName={studio.name}
+      />
+
       <header className="app-header">
         <span className="app-header-brand">{studio.name}</span>
         <div className="row" style={{ gap: 'var(--space-sm)' }}>
@@ -29,7 +35,7 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <BottomNav role={session.current_role} />
+      <RoleNav role={session.current_role} variant="bottom" />
     </div>
   );
 }

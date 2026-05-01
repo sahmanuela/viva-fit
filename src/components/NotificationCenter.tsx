@@ -70,14 +70,18 @@ function NotificationSheet({
   // and can sit above the bottom nav.
   return createPortal(
     <>
-      <div className="sheet-overlay" onClick={onClose} aria-hidden="true" />
       <div
-        className="sheet"
+        className="sheet-overlay notif-overlay"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <div
+        className="sheet notif-popover"
         role="dialog"
         aria-modal="true"
         aria-labelledby="notif-title"
       >
-        <div className="sheet-handle" aria-hidden="true" />
+        <div className="sheet-handle notif-handle" aria-hidden="true" />
         <div className="row-between">
           <div>
             <p className="text-micro">Notificações</p>

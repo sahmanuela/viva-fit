@@ -58,33 +58,59 @@ const ITEMS_BY_ROLE: Record<Role, NavItem[]> = {
   ],
 };
 
-export function BottomNav({ role }: { role: Role }) {
+type Props = {
+  role: Role;
+  variant: 'bottom' | 'side';
+  studioName?: string;
+};
+
+export function RoleNav({ role, variant, studioName }: Props) {
   const items = ITEMS_BY_ROLE[role];
+  const isSide = variant === 'side';
+  const navClass = isSide ? 'role-sidenav' : 'bottom-nav';
+  const itemClass = isSide ? 'role-sidenav-item' : 'bottom-nav-item';
+  const iconWrapClass = isSide
+    ? 'role-sidenav-item-icon'
+    : 'bottom-nav-item-icon';
+
+  const renderedItems = items.map(item => {
+    const Icon = item.icon;
+    const IconFilled = item.iconFilled;
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        end={item.end}
+        className={({ isActive }) =>
+          `${itemClass}${isActive ? ' is-active' : ''}`
+        }
+      >
+        {({ isActive }) => (
+          <>
+            <span className={iconWrapClass}>
+              {isActive ? <IconFilled size={20} /> : <Icon size={20} />}
+            </span>
+            <span>{item.label}</span>
+          </>
+        )}
+      </NavLink>
+    );
+  });
+
   return (
-    <nav className="bottom-nav" aria-label="Navegação principal">
-      {items.map(item => {
-        const Icon = item.icon;
-        const IconFilled = item.iconFilled;
-        return (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            end={item.end}
-            className={({ isActive }) =>
-              `bottom-nav-item${isActive ? ' is-active' : ''}`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <span className="bottom-nav-item-icon">
-                  {isActive ? <IconFilled size={20} /> : <Icon size={20} />}
-                </span>
-                <span>{item.label}</span>
-              </>
-            )}
-          </NavLink>
-        );
-      })}
+    <nav className={navClass} aria-label="Navegação principal">
+      {isSide ? (
+        <>
+          {studioName && (
+            <div className="role-sidenav-header">
+              <span className="role-sidenav-brand">{studioName}</span>
+            </div>
+          )}
+          <div className="role-sidenav-list">{renderedItems}</div>
+        </>
+      ) : (
+        renderedItems
+      )}
     </nav>
   );
 }
