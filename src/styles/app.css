@@ -1,0 +1,2072 @@
+/* ============================================
+   APP SHELL — header + bottom nav patterns
+   (Padrões da aplicação que estendem o design system,
+    sempre referenciando os tokens.)
+   ============================================ */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 var(--space-lg);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding-top: env(safe-area-inset-top);
+}
+
+.app-header-brand {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--primary-500);
+}
+
+.app-main {
+  flex: 1;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+/* Inside the AppShell, the design-system `.screen` should NOT force 100vh —
+   it'd overflow once you stack header (56px) + bottom nav. Let it grow with
+   its own content; the shell's flex layout fills any remaining space. */
+.app-main .screen {
+  min-height: 0;
+}
+
+/* ============================================
+   BOTTOM NAVIGATION
+   ============================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav-item {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 64px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.bottom-nav-item:hover {
+  color: var(--text-soft);
+}
+
+.bottom-nav-item.is-active {
+  color: var(--primary-600);
+}
+
+.bottom-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  inset: 6px 8px;
+  background: var(--primary-100);
+  border-radius: var(--radius-md);
+  z-index: -1;
+}
+
+.bottom-nav-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* ============================================
+   ROLE SWITCHER (header)
+   ============================================ */
+.role-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 6px var(--space-md);
+  background: var(--primary-50);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-700);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.role-switcher:hover {
+  background: var(--primary-100);
+}
+
+.role-switcher-menu {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  min-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-xs);
+  z-index: 20;
+}
+
+.role-switcher-option {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.role-switcher-option:hover {
+  background: var(--primary-50);
+}
+
+.role-switcher-option-name {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.role-switcher-option-role {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============================================
+   LOGIN SCREEN
+   ============================================ */
+.login-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  background: var(--bg);
+}
+
+.login-wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--primary-500);
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 96;
+}
+
+.login-tagline {
+  margin-top: var(--space-sm);
+  font-size: var(--text-small);
+  color: var(--muted);
+  text-align: center;
+  max-width: 280px;
+}
+
+.login-options {
+  width: 100%;
+  max-width: 360px;
+  margin-top: var(--space-3xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.login-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.login-option:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+.login-option-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--primary-100);
+  color: var(--primary-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.login-option-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-option-name {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.login-option-role {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.login-disclaimer {
+  margin-top: var(--space-2xl);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+/* ============================================
+   TABS (shadcn-like) — pill toggle compartilhado
+   Ex: dia/semana/mês, Sessões/Créditos
+   ============================================ */
+.tabs-list {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  height: 32px;
+  padding: 4px;
+  background: var(--primary-50);
+  border-radius: var(--radius-md);
+  gap: 2px;
+}
+
+.tabs-trigger {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.tabs-trigger:hover:not([data-state='active']) {
+  color: var(--text-soft);
+}
+
+.tabs-trigger[data-state='active'] {
+  background: var(--surface);
+  color: var(--primary-700);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.tabs-trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-300);
+}
+
+/* ============================================
+   CREDIT EVENT LIST (histórico do aluno)
+   ============================================ */
+.credit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.credit-row:last-child {
+  border-bottom: none;
+}
+
+.credit-row-date {
+  flex: 0 0 56px;
+}
+
+.credit-row-delta {
+  flex: 0 0 64px;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.credit-row-delta.is-positive { color: var(--state-available); }
+.credit-row-delta.is-negative { color: var(--state-cancelled); }
+.credit-row-delta.is-neutral  { color: var(--muted); }
+
+.credit-row-body {
+  flex: 1;
+}
+
+/* ============================================
+   TOASTS
+   ============================================ */
+.toast-host {
+  position: fixed;
+  top: calc(56px + env(safe-area-inset-top) + var(--space-sm));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  animation: toast-in 200ms ease-out;
+  max-width: 480px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.toast-success { border-left: 3px solid var(--state-available); }
+.toast-success svg { color: var(--state-available); }
+.toast-error   { border-left: 3px solid var(--state-cancelled); }
+.toast-error svg   { color: var(--state-cancelled); }
+.toast-warning { border-left: 3px solid var(--state-filling); }
+.toast-warning svg { color: var(--state-filling); }
+.toast-info    { border-left: 3px solid var(--primary-400); }
+.toast-info svg    { color: var(--primary-400); }
+
+.toast-dismiss {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+}
+.toast-dismiss:hover { color: var(--text); }
+
+@keyframes toast-in {
+  from { transform: translateY(-8px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ============================================
+   BOTTOM SHEET
+   ============================================ */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(20 40 35 / 0.4);
+  z-index: 60;
+  animation: sheet-overlay-in 200ms ease;
+}
+
+.sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  padding: var(--space-md) var(--space-lg);
+  padding-bottom: calc(var(--space-xl) + env(safe-area-inset-bottom));
+  z-index: 61;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: sheet-in 250ms ease-out;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 0 auto var(--space-lg);
+}
+
+.sheet-info {
+  background: var(--bg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+@keyframes sheet-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes sheet-in {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ============================================
+   CHIPS (filtros)
+   ============================================ */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.chip:hover { border-color: var(--primary-300); }
+
+.chip.is-active {
+  background: var(--primary-500);
+  border-color: var(--primary-500);
+  color: white;
+}
+
+/* ============================================
+   SLOT LIST
+   ============================================ */
+.slot-day-heading {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+  text-align: left;
+}
+
+.slot-row:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+.slot-row + .slot-row { margin-top: var(--space-sm); }
+
+.slot-row-time {
+  flex: 0 0 64px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.slot-row-info {
+  flex: 1;
+}
+
+.slot-row-trainer {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.slot-row-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============================================
+   RESCHEDULE BANNER
+   ============================================ */
+.reschedule-banner {
+  background: var(--accent-50);
+  border: 1px solid var(--accent-200);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+/* ============================================
+   MONTH CALENDAR
+   ============================================ */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-lg);
+}
+
+.month-nav-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.month-nav-button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--primary-600);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.month-nav-button:hover {
+  background: var(--primary-50);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: var(--space-md);
+}
+
+.month-day-header {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 4px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.month-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  color: var(--text);
+  padding: 4px 0;
+  gap: 2px;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.month-day:hover {
+  background: var(--primary-50);
+}
+
+.month-day.is-out {
+  color: var(--muted);
+  opacity: 0.4;
+}
+
+.month-day.is-today {
+  border-color: var(--primary-300);
+}
+
+.month-day.is-selected {
+  background: var(--primary-400);
+  color: white;
+  border-color: var(--primary-400);
+}
+
+.month-day.is-selected:hover {
+  background: var(--primary-500);
+}
+
+.month-day-num {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.month-day-count {
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  border-radius: var(--radius-full);
+  padding: 1px 6px;
+  min-width: 18px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.month-day.is-selected .month-day-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+/* ============================================
+   DAY STRIP (faixa horizontal de 7 dias)
+   ============================================ */
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: var(--space-lg);
+}
+
+.day-strip-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: var(--space-sm) 2px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.day-strip-cell:hover {
+  background: var(--primary-50);
+}
+
+.day-strip-cell.is-today {
+  border-color: var(--primary-300);
+}
+
+.day-strip-cell.is-selected {
+  background: var(--primary-400);
+  border-color: var(--primary-400);
+  color: white;
+}
+
+.day-strip-cell.is-selected:hover {
+  background: var(--primary-500);
+}
+
+.day-strip-cell-weekday {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.day-strip-cell.is-selected .day-strip-cell-weekday {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.day-strip-cell-num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.day-strip-cell-count {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.day-strip-cell.is-selected .day-strip-cell-count {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================
+   BOOKING — month strip + slot grid + CTA
+   ============================================ */
+.booking-screen {
+  padding-bottom: var(--space-2xl);
+}
+
+.booking-section-label {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.month-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.month-strip-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.month-strip-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--primary-500);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.month-strip-arrow:hover {
+  background: var(--primary-50);
+}
+
+.month-strip-arrow-spacer {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+}
+
+.month-day-strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--space-xs) calc(-1 * var(--space-lg)) 0;
+  padding: 2px var(--space-lg);
+  scrollbar-width: none;
+}
+
+.month-day-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.month-day-cell {
+  flex: 0 0 64px;
+  min-width: 64px;
+  scroll-snap-align: center;
+}
+
+.booking-trainers {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.booking-empty {
+  margin-top: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.slot-grid-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--space-sm) var(--space-xs);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.slot-grid-card:hover {
+  border-color: var(--primary-300);
+}
+
+.slot-grid-card.is-selected {
+  background: var(--primary-500);
+  border-color: var(--primary-500);
+  color: white;
+}
+
+.slot-grid-card-time {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.slot-grid-card-trainer {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.slot-grid-card.is-selected .slot-grid-card-trainer {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.booking-cta {
+  margin-top: var(--space-xl);
+}
+
+.booking-cta .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   UPCOMING BOOKING CARD (Home aluno)
+   ============================================ */
+.booking-card-up {
+  padding: var(--space-md);
+}
+
+.booking-card-up-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.booking-day-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+}
+
+.booking-day-badge.is-today {
+  background: var(--primary-400);
+  color: white;
+}
+
+.booking-day-badge-num {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.booking-day-badge-weekday {
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 2px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.booking-day-badge.is-today .booking-day-badge-weekday {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.booking-card-up-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.booking-card-up-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+}
+
+.booking-card-up-time {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1;
+}
+
+.booking-card-up-today {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary-400);
+}
+
+.booking-card-up-trainer {
+  font-size: 14px;
+  color: var(--text-soft);
+  margin-top: 4px;
+}
+
+.booking-card-up-count {
+  flex-shrink: 0;
+}
+
+.booking-card-up-divider {
+  height: 1px;
+  background: var(--border-soft);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.booking-card-up-actions {
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.booking-card-up-action {
+  background: transparent;
+  border: none;
+  padding: var(--space-xs) 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.booking-card-up-action.is-danger {
+  color: var(--state-cancelled);
+}
+
+/* ============================================
+   SESSION DETAIL
+   ============================================ */
+.session-detail-student {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.session-detail-student:last-child {
+  border-bottom: none;
+}
+
+.session-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: transparent;
+  border: none;
+  color: var(--primary-600);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-bottom: var(--space-sm);
+}
+
+.session-detail-back:hover {
+  color: var(--primary-700);
+}
+
+/* ============================================
+   AVAILABILITY EDITOR (recurring + one-off)
+   ============================================ */
+.day-card-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.day-card-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.day-block-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 var(--space-sm);
+  background: var(--primary-50);
+  color: var(--primary-700);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.time-blocks-editor {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.time-blocks-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.time-blocks-header-label {
+  flex: 1;
+  font-size: var(--text-small);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.time-blocks-header-spacer {
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.time-blocks-header-icon-spacer {
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.time-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.time-input-row .input-button.time-input-cell {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.time-input-sep {
+  width: 28px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.time-input-remove {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  color: var(--accent-400);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.time-input-remove:hover {
+  background: var(--accent-50);
+  color: var(--accent-500);
+}
+
+.time-blocks-add {
+  margin-top: var(--space-md);
+  background: transparent;
+  border: none;
+  padding: var(--space-xs) 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-400);
+  cursor: pointer;
+  text-align: left;
+  align-self: flex-start;
+  transition: color var(--transition-fast);
+}
+
+.time-blocks-add:hover {
+  color: var(--accent-500);
+}
+
+.one-off-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.one-off-item:last-child {
+  border-bottom: none;
+}
+
+.one-off-remove {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--radius-md);
+}
+
+.one-off-remove:hover {
+  color: var(--state-cancelled);
+  background: var(--bg);
+}
+
+.cascade-list {
+  margin-top: var(--space-md);
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.cascade-list-item {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.cascade-list-item:last-child {
+  border-bottom: none;
+}
+
+/* ============================================
+   ADMIN — link cards (dashboard nav)
+   ============================================ */
+.admin-link-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+  text-decoration: none;
+  color: inherit;
+}
+
+.admin-link-card:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+.admin-link-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--primary-100);
+  color: var(--primary-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-link-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-link-card-title {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.admin-link-card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============================================
+   ADMIN — actions list (dashboard)
+   ============================================ */
+.admin-action-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.admin-action-card:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+.admin-action-card-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-action-card-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: var(--space-xs);
+}
+
+.admin-action-pending {
+  background: #FDF2F1;
+  border: 1px solid #F5DAD7;
+  border-left: 4px solid var(--state-cancelled);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.admin-action-pending-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid #F0DBD7;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.admin-action-pending-row:first-of-type {
+  border-top-color: #F0DBD7;
+}
+
+/* ============================================
+   ADMIN — today's metrics (dashboard)
+   ============================================ */
+.metric-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.metric-tile-sessions {
+  min-width: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.metric-tile-sessions .heading-display {
+  font-size: 32px;
+  line-height: 1;
+  margin-top: var(--space-xs);
+}
+
+.metric-tile-occupancy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.metric-tile-occupancy strong {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.capacity-bar {
+  height: 8px;
+  background: var(--primary-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.capacity-bar-fill {
+  height: 100%;
+  background: var(--primary-400);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-fast);
+}
+
+.session-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md) var(--space-lg);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.session-row:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+.session-row-time {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.session-row-trainer {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============================================
+   ADMIN — quick actions (dashboard)
+   ============================================ */
+.admin-quick-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.admin-quick-action:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+.admin-quick-action-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--primary-500);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-quick-action-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.admin-quick-action-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ============================================
+   PLAN LIST (admin)
+   ============================================ */
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.plan-card.is-inactive {
+  opacity: 0.6;
+}
+
+.plan-card-price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ============================================
+   NOTIFICATION BELL + ITEM
+   ============================================ */
+.notif-bell {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--primary-700);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.notif-bell:hover {
+  background: var(--primary-50);
+}
+
+.notif-bell-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background: var(--accent-400);
+  color: white;
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.notif-item {
+  display: flex;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-soft);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  text-align: left;
+}
+
+.notif-item:hover { background: var(--primary-50); }
+.notif-item:last-child { border-bottom: none; }
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--accent-400);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   DESKTOP — center the mobile-first content
+   ============================================ */
+@media (min-width: 768px) {
+  .app-main .screen {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .app-header {
+    padding-left: max(var(--space-2xl), 5%);
+    padding-right: max(var(--space-2xl), 5%);
+  }
+  .toast-host {
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: 100%;
+  }
+  /* The sheet keeps anchored to the bottom (covering the bottom nav) and
+     just becomes narrower + centered horizontally on wider viewports. */
+  .sheet {
+    max-width: 560px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+  @keyframes sheet-in {
+    from { transform: translate(-50%, 100%); }
+    to   { transform: translate(-50%, 0); }
+  }
+}
+
+/* ============================================
+   TRAINER SESSION CARD (Hoje / agenda — clickable)
+   Wraps the upcoming-booking layout in a button.
+   ============================================ */
+.trainer-session-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.trainer-session-card:hover {
+  border-color: var(--primary-300);
+  box-shadow: var(--shadow-sm);
+}
+
+.trainer-session-card-duration {
+  font-size: var(--text-small);
+  color: var(--text-soft);
+}
+
+/* ============================================
+   AVATAR UPLOAD — circular photo picker (trainer perfil)
+   ============================================ */
+.avatar-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.avatar-upload-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+.avatar-upload-camera {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--primary-100);
+  color: var(--primary-700);
+  border: 3px solid var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.avatar-upload-camera:hover {
+  background: var(--primary-200);
+}
+
+.avatar-upload-remove {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--text);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.avatar-upload-remove:hover {
+  color: var(--primary-700);
+}
+
+/* ============================================
+   WHEEL PICKER & PICKER SHEET (data/hora/data-hora)
+   ============================================ */
+.picker-sheet {
+  padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom));
+}
+
+/* Stacking modifiers — used when a sheet opens on top of another sheet
+   (e.g. PickerSheet inside OneOffBlockSheet, CascadeConfirmSheet over it).
+   Default sheet/overlay sit at z 60/61 — these put nested ones at 70/71. */
+.sheet-overlay-nested {
+  z-index: 70;
+}
+
+.sheet.is-nested {
+  z-index: 71;
+}
+
+.picker-sheet-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: var(--space-lg);
+}
+
+.picker-wheels {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 360px;
+}
+
+.picker-wheels-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 40px;
+  transform: translateY(-50%);
+  background: var(--primary-400);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.picker-wheels-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  z-index: 1;
+  position: relative;
+  padding: 0 4px;
+}
+
+.wheel-picker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 25%,
+    black 75%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 25%,
+    black 75%,
+    transparent 100%
+  );
+}
+
+.wheel-picker::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-picker-item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--text);
+  padding: 0 var(--space-xs);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.wheel-picker-align-start .wheel-picker-item {
+  justify-content: flex-start;
+}
+
+.wheel-picker-align-center .wheel-picker-item {
+  justify-content: center;
+}
+
+.wheel-picker-align-end .wheel-picker-item {
+  justify-content: flex-end;
+}
+
+.wheel-picker-item.is-selected {
+  color: white;
+  font-weight: 600;
+}
+
+.picker-sheet-actions {
+  margin-top: var(--space-xl);
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.picker-sheet-actions .btn-block {
+  flex: 1;
+}
+
+/* Field button — used to open a picker sheet in place of native input */
+.input-button {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--space-md);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.input-button:hover {
+  border-color: var(--primary-400);
+}
+
+.input-button:focus-visible {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+.input-button.is-placeholder {
+  color: var(--muted);
+}
+
+/* Discreet filter trigger — used on /admin/alunos to compact the
+   long filter list into a single line. Looks like a soft chip with
+   a chevron on the right. */
+.alunos-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px var(--space-md);
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-soft);
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  padding-right: calc(var(--space-md) + 14px + var(--space-xs));
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B6760' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  background-size: 12px 12px;
+  transition: border-color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.alunos-filter-trigger:hover {
+  border-color: var(--primary-300);
+  color: var(--text);
+}
+
+.alunos-filter-trigger:focus-visible {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+.alunos-filter-trigger-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--primary-100);
+  color: var(--primary-700);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Alunos list card — Link styled as a card with hover, no chevron */
+.alunos-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.alunos-card:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+/* Card de pivot do trainer (admin home → "Agendas dos trainers")
+   Mesma estética do card de identidade no perfil do trainer:
+   foto/avatar grande à esquerda, modality em micro, nome em display,
+   capacidade em muted. Sem chevron — clicar abre a agenda. */
+.trainer-pivot-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast),
+              background-color var(--transition-fast);
+}
+
+.trainer-pivot-card:hover {
+  border-color: var(--primary-300);
+  background: var(--primary-50);
+}
+
+/* Field button used as a select trigger — adds a chevron on the right
+   matching the styled native select. Click opens a SelectSheet. */
+.input-button-select {
+  padding-right: calc(var(--space-md) * 2 + 14px);
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B6760' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  background-size: 14px 14px;
+}
+
+.input-button-select:focus-visible {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232D5F4F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+/* SelectSheet — list of options with a check on the selected one */
+.select-sheet-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.select-sheet-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  transition: background-color var(--transition-fast);
+}
+
+.select-sheet-item:hover:not(.is-selected) {
+  background: var(--primary-50);
+}
+
+.select-sheet-item.is-selected {
+  background: var(--primary-100);
+  color: var(--primary-700);
+}
+
+.select-sheet-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.select-sheet-item-label {
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.select-sheet-item.is-selected .select-sheet-item-label {
+  font-weight: 600;
+}
+
+.select-sheet-item-sublabel {
+  font-size: var(--text-small);
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.select-sheet-item.is-selected .select-sheet-item-sublabel {
+  color: var(--primary-600);
+}
+
+.select-sheet-item-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--primary-400);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--space-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  color: var(--text);
+  line-height: 1.4;
+  resize: vertical;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.textarea::placeholder {
+  color: var(--muted);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-100);
+}
+
+/* ============================================
+   FOCUS-VISIBLE — keyboard focus indicator
+   Uses box-shadow (respects border-radius, no layout shift). The
+   design-system `.btn` and `.input` already define their own focus
+   styles in components.css and override this fallback when applicable.
+   ============================================ */
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-100);
+}

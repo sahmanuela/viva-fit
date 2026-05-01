@@ -1,0 +1,94 @@
+:root {
+  /* ============================================
+     PRIMARY — verde petróleo
+     ============================================ */
+  --primary-50:  #F2F7F5;
+  --primary-100: #E0EBE7;
+  --primary-200: #B8D1C8;
+  --primary-300: #87B0A1;
+  --primary-400: #5C8E7C;
+  --primary-500: #2D5F4F;
+  --primary-600: #244D40;
+  --primary-700: #1F4137;
+  --primary-800: #1A352D;
+  --primary-900: #142823;
+
+  /* ============================================
+     ACCENT — terracota (CTA)
+     ============================================ */
+  --accent-50:  #FBF3EF;
+  --accent-100: #F5E2D7;
+  --accent-200: #EDC4AF;
+  --accent-300: #E2A285;
+  --accent-400: #D97757;
+  --accent-500: #C95E3D;
+  --accent-600: #A94B2E;
+
+  /* ============================================
+     NEUTRALS — escala quente
+     ============================================ */
+  --bg:          #FAF8F5;
+  --surface:     #FFFFFF;
+  --border:      #E8E5E0;
+  --border-soft: #F0EDE8;
+  --muted:       #6B6760;
+  --text-soft:   #4D4A45;
+  --text:        #2A2824;
+
+  /* ============================================
+     SEMANTIC STATES
+     ============================================ */
+  --state-available: #5C8E7C;
+  --state-filling:   #C99A3D;
+  --state-full:      #A8A39A;
+  --state-cancelled: #B85450;
+  --state-pending:   #8A7B5C;
+
+  /* ============================================
+     TYPOGRAPHY
+     ============================================ */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+
+  --text-display: 32px;
+  --text-h1:      24px;
+  --text-h2:      20px;
+  --text-h3:      16px;
+  --text-body:    15px;
+  --text-small:   13px;
+  --text-micro:   11px;
+
+  /* ============================================
+     SPACING (4pt scale)
+     ============================================ */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  12px;
+  --space-lg:  16px;
+  --space-xl:  24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
+
+  /* ============================================
+     RADIUS
+     ============================================ */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   14px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* ============================================
+     SHADOWS
+     ============================================ */
+  --shadow-sm: 0 1px 2px rgb(20 40 35 / 0.04);
+  --shadow-md: 0 4px 12px rgb(20 40 35 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(20 40 35 / 0.08);
+
+  /* ============================================
+     TRANSITIONS
+     ============================================ */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+}
